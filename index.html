@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="Description" content="Portafolio de Daniel Argott, diseñador multimedia y artista digital.">
+	<meta name="Keywords" content="currículum, portafolio, diseño, arte, chamba">
+	<meta name="author" content="Daniel Argott">
+	<meta http-equiv="Refresh" content="5">
+	
+    <title>Daniel Argott - Portafolio de Diseño</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome para iconos (opcional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Hoja de Estilos Principal -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- 1. HERO SECTION -->
+    <header class="hero" id="inicio">
+        <!-- Placeholder Azul (Izquierda en Desktop) -->
+        <div class="hero__image-placeholder">
+            <!-- Aquí iría la etiqueta <img> en el futuro -->
+			<img src="Imgs/Yo.png" alt="Foto de Daniel Argott">
+        </div>
+
+        <!-- Info (Derecha en Desktop) -->
+        <div class="hero__content">
+            <div class="hero__name-box">
+                <h1 class="hero__name">Daniel Eduardo <br class="mobile-only">Argott Castro</h1>
+            </div>
+            <div class="hero__info-bar">
+                Diseño Multimedia y Arte Digital
+            </div>
+            <div class="hero__details-bar">
+                SLP, SLP, MEX. &nbsp;|&nbsp; 22 años
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. STICKY NAVIGATION -->
+    <nav class="nav">
+        <ul class="nav__list">
+            <li class="nav__item"><a href="#sobre-mi" class="nav__link">Sobre mí</a></li>
+            <li class="nav__item"><a href="#conocimientos" class="nav__link">Conocimientos</a></li>
+            <li class="nav__item"><a href="#experiencia" class="nav__link">Experiencia</a></li>
+            <li class="nav__item"><a href="#contacto" class="nav__link">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- 3. MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- Sección: Sobre mí -->
+        <section id="sobre-mi" class="section">
+            <div class="section__header">
+                <h2 class="section__title">Sobre mí</h2>
+            </div>
+            <div class="section__body">
+                <p class="about__text">
+                    Soy Daniel Argott, estudiante de la licencitura en Diseño Multimedia y Arte Digital en la Universidad del Valle de México Campus SLP. Me gusta experimentar en diferentes medios de trabajo, pero trabajo más en la edición de video e imagen.
+                </p>
+            </div>
+            <hr class="section-separator">
+        </section>
+
+        <!-- Sección: Conocimientos -->
+        <section id="conocimientos" class="section">
+            <div class="section__header">
+                <h2 class="section__title">Conocimientos</h2>
+            </div>
+            <div class="section__body">
+                <div class="skills-grid">
+                    
+                    <!-- Columna Habilidades -->
+                    <div class="skills-column">
+                        <h3 class="skills-column__title">Habilidades</h3>
+                        <ul class="skills-list">
+                            <li class="skills-list__item"><span class="bullet">&bull;</span> Edición de video</li>
+                            <li class="skills-list__item"><span class="bullet">&bull;</span> Edición de imagen</li>
+                            <li class="skills-list__item"><span class="bullet">&bull;</span> Fotografía</li>
+                            <li class="skills-list__item"><span class="bullet">&bull;</span> Modelado 3D</li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna Programas -->
+                    <div class="skills-column">
+                        <h3 class="skills-column__title">Programas</h3>
+                        <ul class="skills-list">
+                            <li class="skills-list__item">
+                                <img class="logos" src="Imgs/premiere.png" alt="Logo Premiere Pro"> Premiere Pro
+                            </li>
+                            <li class="skills-list__item">
+                                <img class="logos" src="Imgs/photoshop.png" alt="Logo Photoshop"> Photoshop
+                            </li>
+                            <li class="skills-list__item">
+                                <img class="logos" src="Imgs/after.png" alt="Logo After Effects"> After Effects
+                            </li>
+                            <li class="skills-list__item">
+                                <img class="logos" src="Imgs/blender.png" alt="Logo Blender"> Blender
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+            <hr class="section-separator">
+        </section>
+
+        <!-- Sección: Experiencia -->
+        <section id="experiencia" class="section">
+            <div class="section__header">
+                <h2 class="section__title">Experiencia</h2>
+            </div>
+            <!-- El margen se maneja ahora en el CSS (.experience-container) -->
+            <div class="experience-container">
+                
+                <!-- Card 1 -->
+                <article class="exp-card">
+                    <div class="exp-card__image mobile-show"></div> <!-- Imagen Izquierda en Mobile -->
+                    <div class="exp-card__content">
+                        <h3 class="exp-card__title">Edición de video - 2025</h3>
+                        <p class="exp-card__desc">
+                            Edición de video para redes sociales, videoclips musicales y cortometrajes.
+                        </p>
+                    </div>
+                    
+					<img src="Imgs/Terrify.png" alt="Imagen del video Terrify editado por Daniel Argott como examen de Edición de Video" class="exp-card__image desktop-show">
+                </article>
+
+                <!-- Card 2 -->
+                <article class="exp-card">
+                    <div class="exp-card__image mobile-show"></div>
+                    <div class="exp-card__content">
+                        <h3 class="exp-card__title">Póster MoS - 2025</h3>
+                        <p class="exp-card__desc">
+                            Diseño del póster individual para el evento Meeting of Styles inspirado en el póster principal.
+                        </p>
+                    </div>
+                    <img src="Imgs/MOS.jpg" alt="Póster principal del evento Meeting of Styles 2025 con el arte de JOBER" class="exp-card__image desktop-show">
+                </article>
+
+            </div>
+            <hr class="section-separator">
+        </section>
+
+        <!-- Sección: Contacto -->
+        <section id="contacto" class="section">
+            <div class="section__header">
+                <h2 class="section__title">Contacto</h2>
+            </div>
+            <div class="contact-list">
+                
+                <div class="contact-item">
+					<img src="Imgs/envelope.svg" alt="Ícono de mail" class="contact-item__icon">
+                    <div class="contact-item__info">
+                        <a href="mailto:deargott@hotmail.com" class="contact-item__link">deargott@hotmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <img src="Imgs/phone-flip.svg" alt="Ícono de teléfono" class="contact-item__icon">
+                    <div class="contact-item__info">
+                        <a href="tel:4445129006" class="contact-item__link">444 512 9006</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <img src="Imgs/at.svg" alt="Ícono de arroba" class="contact-item__icon">
+                    <div class="contact-item__info">
+                        <span class="contact-item__link">@d.argotttt</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <img src="Imgs/behance.svg" alt="Ícono de Behance" class="contact-item__icon">
+                    <div class="contact-item__info">
+                        <a href="https://www.behance.net/danielargott" target="new"><span class="contact-item__link">Daniel Argott</span></a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // JS Simple para smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* =========================================
+   1. VARIABLES CSS (Root)
+   ========================================= */
+:root {
+    /* Paleta de Colores */
+    --color-primary: #FFFFFF;
+    --color-secondary: #C91212;      /* Rojo Nav/Bordes */
+    --color-bg: #000000;             /* Fondo General */
+    --color-text-dark: #000000;      /* Texto sobre blanco */
+    --color-text-light: #FFFFFF;     /* Texto sobre rojo/negro */
+    --color-accent: #840000;         /* Hover Nav */
+    --color-grey-light: #BDBDBD;     /* Barras de título */
+    --color-placeholder: #1a3cba;    /* Azul de los placeholders en imagen */
+
+    /* Tipografía */
+    --font-title: 'Zilla Slab', serif;
+    --font-body: 'Urbanist', sans-serif;
+
+    /* Tamaños de Fuente Desktop (base) */
+    --fs-h1: 42px;
+    --fs-h2: 28px;
+    --fs-h3: 24px;
+    --fs-p: 20px;
+
+    /* Espaciados */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --container-width: 1200px;
+}
+
+/* =========================================
+   2. RESET & BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text-dark);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 700;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Tipografía Responsive */
+@media (max-width: 768px) {
+    :root {
+        --fs-h1: 32px;
+        --fs-h2: 24px;
+        --fs-h3: 20px;
+        --fs-p: 18px;
+    }
+}
+
+/* Utilidades */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+.section-separator {
+    width: 50%;
+    height: 2px;
+    background-color: var(--color-secondary);
+    margin: var(--spacing-md) auto;
+    border: none;
+}
+
+/* Helper para cambiar orden de imagen según diseño exacto */
+.mobile-show { display: block; }
+.desktop-show { display: none; }
+
+@media (min-width: 1024px) {
+    .mobile-show { display: none; }
+    .desktop-show { display: block; }
+}
+
+/* =========================================
+   3. HERO & HEADER COMPONENT
+   ========================================= */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: var(--color-primary);
+    width: 100%;
+}
+
+/* Bloque Azul / Imagen de Perfil */
+.hero__image-placeholder {
+    background-color: var(--color-placeholder);
+    width: 100%;
+    height: 300px; /* Altura móvil */
+    flex-shrink: 0;
+}
+
+/* Contenido del Hero */
+.hero__content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.hero__name-box {
+    background-color: var(--color-primary);
+    color: var(--color-text-dark);
+    padding: var(--spacing-md);
+    text-align: center;
+}
+
+.hero__name {
+    font-size: var(--fs-h1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero__info-bar {
+    background-color: #C0C0C0; /* Gris más claro según diseño */
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: center;
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--color-text-dark);
+}
+
+.hero__details-bar {
+    background-color: #A0A0A0; /* Gris un poco más oscuro */
+    padding: var(--spacing-xs) var(--spacing-md);
+    text-align: center;
+    font-family: var(--font-title);
+    font-size: 1rem;
+}
+
+/* Desktop Layout para Hero */
+@media (min-width: 1024px) {
+    .hero {
+        flex-wrap: nowrap;
+        height: 400px; /* Altura fija desktop */
+    }
+    
+    .hero__image-placeholder {
+        width: 400px; /* Cuadrado */
+        height: 100%;
+    }
+
+    .hero__content {
+        width: calc(100% - 400px);
+        justify-content: flex-start;
+    }
+
+    .hero__name-box {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Barras grises alineadas abajo en desktop */
+    .hero__info-bar, .hero__details-bar {
+        text-align: center;
+    }
+}
+
+/* =========================================
+   4. NAVIGATION (STICKY)
+   ========================================= */
+.nav {
+    background-color: var(--color-secondary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.nav__list {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav__item {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.nav__link {
+    display: block;
+    padding: 1rem 0.5rem;
+    color: var(--color-text-light);
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect Especificado */
+.nav__link:hover {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+}
+
+@media (max-width: 768px) {
+    .nav__link {
+        font-size: 0.85rem;
+        padding: 1rem 0.2rem;
+    }
+}
+
+/* =========================================
+   5. SECTION COMPONENTS
+   ========================================= */
+.main-content {
+    padding: var(--spacing-md) 0;
+    background-color: var(--color-bg);
+    min-height: 100vh;
+}
+
+.section {
+    margin-bottom: var(--spacing-lg);
+    width: 100%;
+    max-width: 1000px; /* Ancho máximo contenido */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 var(--spacing-sm);
+}
+
+/* Barra de Título Gris */
+.section__header {
+    background-color: #9E9E9E; /* Gris medio */
+    padding: var(--spacing-xs);
+    text-align: center;
+    margin-bottom: 0; /* Pegado al contenido */
+}
+
+.section__title {
+    color: var(--color-text-dark);
+    font-size: var(--fs-h2);
+    text-transform: capitalize; /* "Sobre mí" style */
+}
+
+/* Caja de Contenido Blanca */
+.section__body {
+    background-color: var(--color-primary);
+    padding: var(--spacing-md);
+    color: var(--color-text-dark);
+}
+
+/* =========================================
+   6. SECCION: SOBRE MÍ
+   ========================================= */
+.about__text {
+    font-size: var(--fs-p);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   7. SECCION: CONOCIMIENTOS
+   ========================================= */
+.skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.skills-column {
+    flex: 1;
+    position: relative;
+}
+
+.skills-column__title {
+    font-size: var(--fs-h3);
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-title);
+}
+
+.skills-list {
+    padding: 0 var(--spacing-sm);
+}
+
+.skills-list__item {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--fs-p);
+}
+
+/* Icono Placeholder Azul */
+.icon-box {
+    width: 30px;
+    height: 30px;
+    background-color: var(--color-placeholder);
+    margin-right: var(--spacing-sm);
+    display: inline-block;
+}
+
+/* Bullet normal para habilidades */
+.bullet {
+    margin-right: var(--spacing-sm);
+    font-weight: bold;
+}
+
+/* Separador Vertical Desktop */
+@media (min-width: 768px) {
+    .skills-grid {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start; /* Alineación superior */
+    }
+    
+    .skills-column:first-child::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 10%;
+        height: 80%;
+        width: 3px;
+        background-color: var(--color-secondary);
+    }
+
+    .skills-list {
+        padding-left: var(--spacing-md);
+    }
+}
+
+/* =========================================
+   8. SECCION: EXPERIENCIA
+   ========================================= */
+/* Contenedor flexible para tarjetas */
+.experience-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-top: 2rem;
+}
+
+.exp-card {
+    background-color: var(--color-primary);
+    display: flex;
+    flex-direction: column; /* Mobile: Stack vertical interno o horizontal? */
+}
+
+/* Contenido Texto Tarjeta */
+.exp-card__content {
+    padding: var(--spacing-md);
+    flex: 1;
+}
+
+.exp-card__title {
+    font-size: var(--fs-h3);
+    font-family: var(--font-title);
+    margin-bottom: var(--spacing-xs);
+}
+
+.exp-card__desc {
+    font-size: var(--fs-p);
+}
+
+/* Imagen/Placeholder Tarjeta */
+.exp-card__image {
+    background-color: var(--color-placeholder);
+    height: 200px;
+    width: 100%;
+}
+
+/* Estilos Responsive para Experiencia */
+@media (max-width: 767px) {
+    /* Diseño Mobile (Imagen Izquierda, Texto Derecha) según Mobile.png */
+    .exp-card {
+        flex-direction: row;
+        align-items: stretch;
+        min-height: 150px;
+    }
+    
+    .exp-card__image {
+        width: 35%;
+        height: auto; /* Llenar altura */
+    }
+
+    .exp-card__content {
+        width: 65%;
+        padding: var(--spacing-sm);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .exp-card__title {
+        font-size: 1.1rem;
+    }
+    .exp-card__desc {
+        font-size: 0.9rem;
+        line-height: 1.2;
+    }
+}
+
+@media (min-width: 1024px) {
+    /* Diseño Desktop: Dos columnas */
+    .experience-container {
+        flex-direction: row;
+        gap: var(--spacing-md);
+    }
+
+    .exp-card {
+        flex: 1;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .exp-card__content {
+        min-height: 150px;
+    }
+
+    .exp-card__image {
+        height: 250px;
+    }
+}
+
+/* =========================================
+   9. SECCION: CONTACTO
+   ========================================= */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-top: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    height: 60px;
+    align-items: center;
+}
+
+.contact-item__icon {
+    width: 80px; /* Ancho del bloque azul */
+    height: 100%;
+    background-color: transparent; /* Azul */
+    flex-shrink: 0;
+}
+
+.contact-item__info {
+    flex-grow: 1;
+    background-color: var(--color-secondary); /* Rojo */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: var(--fs-p);
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.contact-item__link {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-item:hover .contact-item__info {
+    background-color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+    .contact-item__icon {
+        width: 60px;
+    }
+    .contact-item__info {
+        font-size: 0.9rem;
+    }
+}
+
+.logos {
+	width: 30px;
+}
